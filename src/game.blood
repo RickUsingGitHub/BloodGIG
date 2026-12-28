@@ -501,7 +501,7 @@ fn sim_step_once(mut snd: [i32], mut g: Game, input_mask: u32) {
     while g.next_gate_z < g.p_z + 95.0f32 {
         let gz = g.next_gate_z
         spawn_gate_at(mut g, gz)
-        g.next_gate_z = g.next_gate_z + 23.0f32 + rand_f32(mut g) * 9.0f32
+        g.next_gate_z = g.next_gate_z + (23.0f32 + rand_f32(mut g) * 9.0f32)
     }
     while g.next_drone_z < g.p_z + 88.0f32 {
         if g.boss_active_idx < 0 && dist_m >= g.next_boss_dist {
@@ -513,7 +513,7 @@ fn sim_step_once(mut snd: [i32], mut g: Game, input_mask: u32) {
             let dz = g.next_drone_z
             spawn_drone_at(mut snd, mut g, dz, k)
         }
-        g.next_drone_z = g.next_drone_z + f_max(11.0f32, 19.0f32 - g.sector.to_f32() * 0.7f32) + rand_f32(mut g) * 8.0f32
+        g.next_drone_z = g.next_drone_z + (f_max(11.0f32, 19.0f32 - g.sector.to_f32() * 0.7f32) + rand_f32(mut g) * 8.0f32)
     }
 
     // Update Chrono-Gates

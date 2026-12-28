@@ -1,0 +1,24 @@
+Package {
+    name: "bloodgig"
+    src: "src"
+    entry: "bloodgig.blood_root"
+    caps: []
+    test_caps: []
+    ffi: Ffi {
+        symbols: [
+            "init",
+            "step",
+            "render",
+            "set_quality",
+            "on_key_down",
+            "on_mouse_move",
+            "on_mouse_down",
+            "on_mouse_up",
+            "get_stat",
+            "run_sim_benchmark",
+            "run_render_benchmark",
+            "state_size",
+            "blood_root"
+        ]
+    }
+}
